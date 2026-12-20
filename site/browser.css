@@ -1,0 +1,161 @@
+header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+header span {
+    opacity: 0.7;
+}
+
+footer {
+    margin-top: 2rem;
+}
+
+/* Browser */
+
+nav {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    line-height: 1.6;
+
+    --pad: 0.32rem;
+}
+
+nav a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav summary,
+nav label {
+    cursor: pointer;
+}
+
+/* Menu bar */
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    background: var(--text);
+    color: var(--background);
+}
+
+.bar details {
+    position: relative;
+}
+
+.bar summary {
+    list-style: none;
+}
+
+.bar a,
+.bar summary,
+.menu label {
+    display: block;
+    padding: 0.2rem 0.75rem;
+}
+
+.bar u {
+    text-underline-offset: 0.18em;
+}
+
+/* Dropdown */
+
+.menu {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: var(--text);
+    border: 1px solid var(--background);
+
+    padding: 0.25rem;
+    white-space: nowrap;
+}
+
+.menu input {
+    accent-color: var(--surface);
+}
+
+/* Directory */
+
+fieldset {
+    min-width: 0;
+    margin: 0.6rem 0;
+    padding: 0.5rem 0.6rem 1rem;
+
+    border: 1px solid var(--border);
+}
+
+legend,
+fieldset summary {
+    color: var(--accent);
+}
+
+fieldset summary {
+    padding: var(--pad) 0.5rem;
+}
+
+/* Files */
+
+.entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1em;
+
+    padding: var(--pad) 0.5rem var(--pad) 2rem;
+    overflow-wrap: anywhere;
+}
+
+.entry time {
+    color: inherit;
+    font-size: 0.85em;
+    opacity: 0.75;
+    white-space: nowrap;
+}
+
+/* Selection */
+
+nav :is(a, summary, label):is(:hover, :focus-visible, :focus-within),
+.bar details[open] summary {
+    color: var(--background);
+    background: var(--accent);
+}
+
+/* View options */
+
+nav:has(#dates:not(:checked)) time {
+    display: none;
+}
+
+nav:has(#compact:checked) {
+    --pad: 0px;
+}
+
+/* Mobile */
+
+@media (max-width: 36rem) {
+    body {
+        margin: 1.5rem auto;
+    }
+
+    nav {
+        font-size: 14px;
+    }
+
+    .entry {
+        flex-direction: column;
+        gap: 0;
+        padding-left: 1.5rem;
+    }
+
+    .bar a,
+    .bar summary {
+        padding-inline: 0.5rem;
+    }
+}

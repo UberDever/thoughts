@@ -1,0 +1,236 @@
+/* Colors */
+
+:root {
+    --background: #070b12;
+    --surface: #0c1f39;
+    --border: #28699d;
+    --accent: #48c9e6;
+    --text: #ece2be;
+
+    --blue: #82adde;
+    --green: #a8cfa0;
+}
+
+/* Typography */
+
+body {
+    background: var(--background);
+    color: var(--text);
+
+    font-family: "Exo 2", sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+
+    max-width: 80ch;
+    margin: 4rem auto;
+    padding: 0 1rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.2;
+}
+
+h2,
+h3 {
+    margin-top: 1.5em;
+}
+
+small,
+time,
+figcaption {
+    font-size: 0.85em;
+    color: rgb(236 226 190 / 70%);
+}
+
+/* Links */
+
+a {
+    color: var(--accent);
+    text-underline-offset: 0.15em;
+}
+
+a:hover {
+    color: var(--text);
+}
+
+/* Code */
+
+code,
+pre {
+    font-family: "JetBrains Mono", monospace;
+}
+
+:not(pre)>code {
+    background: var(--surface);
+    font-size: 0.85em;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+
+pre {
+    background: var(--surface);
+    font-size: 0.8em;
+    line-height: 1.4;
+
+    padding: 1rem;
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+/* Syntax highlighting */
+
+code .kw {
+    color: var(--accent);
+}
+
+code .ty {
+    color: var(--blue);
+}
+
+code .num {
+    color: var(--blue);
+}
+
+code .str {
+    color: var(--green);
+}
+
+code .com {
+    opacity: 0.6;
+}
+
+/* Annotations */
+
+blockquote {
+    border-left: 3px solid var(--border);
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+}
+
+aside {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 1rem;
+    margin: 1.5rem 0;
+}
+
+mark {
+    background: var(--text);
+    color: var(--background);
+    padding: 0 0.15em;
+}
+
+/* Lists */
+
+li::marker {
+    color: var(--accent);
+}
+
+/* Separators */
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+}
+
+/* Tables */
+
+table {
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--surface);
+    text-align: left;
+}
+
+td,
+th {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+}
+
+/* Images */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+figure {
+    margin: 1.5rem 0;
+}
+
+figcaption {
+    text-align: center;
+}
+
+/* Selection */
+
+::selection {
+    background: var(--accent);
+    color: var(--background);
+}
+
+
+/* Description lists */
+
+dt {
+    font-weight: bold;
+}
+
+dd {
+    margin-bottom: 0.5rem;
+}
+
+/* Keyboard shortcuts */
+
+kbd {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8em;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.1em 0.4em;
+}
+
+/* Collapsible content */
+
+article summary {
+    color: var(--accent);
+    cursor: pointer;
+}
+
+/* Checkboxes */
+
+input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+/* Footnotes */
+
+sup a {
+    text-decoration: none;
+}
+
+/* Mobile */
+
+@media (max-width: 36rem) {
+    body {
+        margin: 1.5rem auto;
+        font-size: 16px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    article {
+        overflow-wrap: anywhere;
+    }
+}
