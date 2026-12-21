@@ -5,10 +5,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Thoughts</title>
+    <title>{{if ne .Title "Thoughts"}}{{.Title}} — {{end}}Thoughts</title>
 
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/browser.css">
+    {{if not .URL}}<script defer src="/directory.js"></script>{{end}}
     <link rel="icon" href="/favicon.ico">
 </head>
 
@@ -27,23 +28,49 @@
         <div class="bar">
             <div class="dropdown">
                 <button type="button" popovertarget="index-menu"><u>I</u>ndex</button>
-                <div class="menu" id="index-menu" popover="auto"></div>
+                <div class="menu" id="index-menu" popover="auto">
+                    <a href="/">~/thoughts</a>
+                    <a href="/projects/">~/projects</a>
+                </div>
             </div>
 
-            <div class="dropdown">
+            {{if not .URL}}
+            <div class="dropdown" id="view" hidden>
                 <button type="button" popovertarget="view-menu"><u>V</u>iew</button>
-                <div class="menu" id="view-menu" popover="auto"></div>
+                <div class="menu" id="view-menu" popover="auto">
+                    <label><input type="checkbox" id="compact"> Compact mode</label>
+                    <hr>
+                    <label><input type="radio" name="sort" value="name" checked> Sort by name</label>
+                    <label><input type="radio" name="sort" value="date"> Sort by date</label>
+                    <hr>
+                    <button type="button" id="expand">Expand all</button>
+                    <button type="button" id="collapse">Collapse all</button>
+                </div>
             </div>
+            {{end}}
 
             <div class="dropdown">
                 <button type="button" popovertarget="about-menu"><u>A</u>bout</button>
-                <div class="menu" id="about-menu" popover="auto"></div>
+                <div class="menu" id="about-menu" popover="auto">
+                    <a href="/about-me/">Me</a>
+                </div>
             </div>
         </div>
     </nav>
 
     <main>
-        {{template "content" .}}
+        {{if .URL}}
+        <article>
+            <header>
+                <h1>{{.Title}}</h1>
+                {{if .Date}}<time datetime="{{.Date}}">{{.LongDate}}</time>{{end}}
+            </header>
+            {{block "content" .}}{{end}}
+        </article>
+        <hr>
+        {{else}}
+        {{template "directory" .}}
+        {{end}}
     </main>
 
     <footer>
