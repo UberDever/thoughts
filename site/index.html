@@ -1,83 +1,20 @@
-<!doctype html>
-<!doctype html>
-<html lang="en">
+<fieldset class="browser">
+    <legend> ~/thoughts/ </legend>
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <details id="posts" open>
+        <summary>posts/</summary>
 
-    <title>Thoughts</title>
+        <a class="entry" href="/posts/initial/">
+            <span>First post</span>
+            <time datetime="2026-12-20">2026-12-20</time>
+        </a>
+    </details>
 
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/browser.css">
-    <link rel="icon" href="/favicon.ico">
-</head>
+    <details id="projects" open>
+        <summary>projects/</summary>
 
-<body>
-    <header>
-        <h1>
-            <img src="/images/sovereignty.png" alt="">
-            Thoughts
-        </h1>
-        <span>UberDever</span>
-    </header>
-
-    <nav aria-label="Site browser">
-        <div class="bar">
-            <a href="/"><u>I</u>ndex</a>
-
-            <a href="#posts"><u>P</u>osts</a>
-
-            <a href="#projects">P<u>r</u>ojects</a>
-
-            <details>
-                <summary><u>V</u>iew</summary>
-
-                <div class="menu">
-                    <label>
-                        <input type="checkbox" id="dates" checked>
-                        Dates
-                    </label>
-
-                    <label>
-                        <input type="checkbox" id="compact">
-                        Compact
-                    </label>
-                </div>
-            </details>
-
-            <a href="/about/"><u>A</u>bout</a>
-
-            <a href="https://github.com/UberDever">
-                <u>G</u>itHub ↗
-            </a>
-        </div>
-
-        <fieldset>
-            <legend> ~/thoughts/ </legend>
-
-            <details id="posts" open>
-                <summary>posts/</summary>
-
-                <a class="entry" href="/posts/initial/">
-                    <span>First post</span>
-                    <time datetime="2026-12-20">2026-12-20</time>
-                </a>
-            </details>
-
-            <details id="projects" open>
-                <summary>projects/</summary>
-
-                <a class="entry" href="https://github.com/UberDever/muh-disk">
-                    <span>muh-disk ↗</span>
-                </a>
-            </details>
-        </fieldset>
-    </nav>
-
-    <footer>
-        <small>© 2026 UberDever</small>
-    </footer>
-</body>
-
-</html>
+        <a class="entry" href="https://github.com/UberDever/muh-disk">
+            <span>muh-disk ↗</span>
+        </a>
+    </details>
+</fieldset>

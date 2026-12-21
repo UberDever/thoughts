@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Thoughts</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/browser.css">
+    <link rel="icon" href="/favicon.ico">
+</head>
+
+<body>
+    <header>
+        <a href="/" style="all: unset">
+            <h1>
+                <img src="/images/sovereignty.png" alt="">
+                Thoughts
+            </h1>
+        </a>
+        <span>UberDever</span>
+    </header>
+
+    <nav class="browser" aria-label="Site browser">
+        <div class="bar">
+            <div class="dropdown">
+                <button type="button" popovertarget="index-menu"><u>I</u>ndex</button>
+                <div class="menu" id="index-menu" popover="auto"></div>
+            </div>
+
+            <div class="dropdown">
+                <button type="button" popovertarget="view-menu"><u>V</u>iew</button>
+                <div class="menu" id="view-menu" popover="auto"></div>
+            </div>
+
+            <div class="dropdown">
+                <button type="button" popovertarget="about-menu"><u>A</u>bout</button>
+                <div class="menu" id="about-menu" popover="auto"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {{template "content" .}}
+    </main>
+
+    <footer>
+        <small>© 2026 UberDever</small>
+    </footer>
+</body>
+
+</html>
